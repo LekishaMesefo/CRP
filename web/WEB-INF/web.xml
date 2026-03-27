@@ -1,40 +1,72 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<web-app version="4.0" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd">
+<web-app version="4.0"
+         xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
+                             http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd">
+
+    <!-- Spring context listener -->
     <context-param>
         <param-name>contextConfigLocation</param-name>
         <param-value>/WEB-INF/applicationContext.xml</param-value>
     </context-param>
+
     <listener>
         <listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>
     </listener>
+
+    <!-- Report_Problem Servlet -->
     <servlet>
-        <servlet-name>Report_Problem</servlet-name>
+        <servlet-name>Report_ProblemServlet</servlet-name>
         <servlet-class>Package.Report_ProblemServlet</servlet-class>
-        <servlet-name>Check_Problem</servlet-name>
-        <servlet-class>Package.Check_ProblemServlet</servlet-class>
-        <servlet-name>AllSolvedProblems</servlet-name>
-        <servlet-class>Package.All_SolvedServlet</servlet-class>
-        <servlet-name>dispatcher</servlet-name>
-        <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
-        <load-on-startup>2</load-on-startup>
+        <load-on-startup>1</load-on-startup>
     </servlet>
     <servlet-mapping>
         <servlet-name>Report_ProblemServlet</servlet-name>
         <url-pattern>/Report_Problem</url-pattern>
+    </servlet-mapping>
+
+    <!-- Check_Problem Servlet -->
+    <servlet>
+        <servlet-name>Check_ProblemServlet</servlet-name>
+        <servlet-class>Package.Check_ProblemServlet</servlet-class>
+        <load-on-startup>2</load-on-startup>
+    </servlet>
+    <servlet-mapping>
         <servlet-name>Check_ProblemServlet</servlet-name>
         <url-pattern>/Check_Problem</url-pattern>
+    </servlet-mapping>
+
+    <!-- All_Solved Servlet -->
+    <servlet>
+        <servlet-name>All_SolvedServlet</servlet-name>
+        <servlet-class>Package.All_SolvedServlet</servlet-class>
+        <load-on-startup>3</load-on-startup>
+    </servlet>
+    <servlet-mapping>
         <servlet-name>All_SolvedServlet</servlet-name>
         <url-pattern>/All_SolvedServlet</url-pattern>
+    </servlet-mapping>
 
+    <!-- Spring DispatcherServlet -->
+    <servlet>
+        <servlet-name>dispatcher</servlet-name>
+        <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+        <load-on-startup>4</load-on-startup>
+    </servlet>
+    <servlet-mapping>
         <servlet-name>dispatcher</servlet-name>
         <url-pattern>*.html</url-pattern>
     </servlet-mapping>
+
+    <!-- Session config -->
     <session-config>
-        <session-timeout>
-            30
-        </session-timeout>
+        <session-timeout>30</session-timeout>
     </session-config>
+
+    <!-- Welcome file -->
     <welcome-file-list>
         <welcome-file>index.jsp</welcome-file>
     </welcome-file-list>
+
 </web-app>

@@ -8,7 +8,7 @@ import javax.servlet.http.*;
 @WebServlet("/AdminLogin")
 public class AdminLoginServlet extends HttpServlet {
 
-    private static final String ADMIN_PASSWORD = "LekishaKenneline"; // Change this to your chosen password!
+    private static final String ADMIN_PASSWORD = "Lekisha18";
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)

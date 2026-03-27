@@ -29,7 +29,23 @@
         }
         button:hover {
             background-color: #00345e;
+            
         }
+        .btn {
+            display: inline-block;
+            margin-top: 15px;
+            text-decoration: none;
+            background-color: #004B87;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #00345f; /* same darker blue on hover */
+        }
+        
     </style>
 
 </head>
@@ -46,9 +62,9 @@
             <input type="text" id="reporter_name" name="reporter_name" required>
             
             <button type="submit">Submit</button>
+            <a href="index.jsp" class="btn">Go back to home page</a>
         </form>
 
-        <!-- This section will display the status (if available) -->
         <%
             String status = (String) request.getAttribute("status");
             if (status != null) {
@@ -62,14 +78,6 @@
             if (reported_to != null) {
         %>
            <h3 style="color: #004B87; font-weight: 600; margin-top:10px;">You reported this computer problem to: <%=reported_to%></h3>
-        <%
-            } 
-        %>
-        <%
-            String Steps = (String) request.getAttribute("Steps");
-            if (Steps != null) {
-        %>
-           <h3 style="color: #004B87; font-weight: 600; margin-top:10px;">Steps: <%=Steps%></h3>
         <%
             } 
         %>

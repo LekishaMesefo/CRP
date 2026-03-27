@@ -1,0 +1,25 @@
+{
+  "name": "TUT Computer Reporting",
+  "short_name": "TUT Computer",
+  "description": "Report computer problems quickly and easily at TUT",
+  "start_url": "index.jsp",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#004B87",
+  "icons": [
+    {
+      "src": "icons/logo-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

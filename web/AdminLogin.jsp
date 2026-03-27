@@ -2,7 +2,6 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <link rel="stylesheet" href="tut.css">
     <title>Admin Login</title>
     <style>
         body {
@@ -36,6 +35,20 @@
         .error {
             color: red;
         }
+        .btn {
+            display: inline-block;
+            margin-top: 15px;
+            text-decoration: none;
+            background-color: #004B87;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #00345f;
+        }
     </style>
 </head>
 <body>
@@ -51,7 +64,10 @@
 
         <input type="password" name="password" placeholder="Enter password" required><br>
         <button type="submit">Login</button>
+        <a href="index.jsp" class="btn">Go back to home page</a>
     </form>
+        
+            
 
 </body>
 </html>

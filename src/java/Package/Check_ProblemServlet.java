@@ -18,8 +18,7 @@ public class Check_ProblemServlet extends HttpServlet {
         String reporterName = request.getParameter("reporter_name");
 
         try (Connection conn = DBConnection.getConnection()) {
-
-            // ✅ Added reported_to and Steps fields
+            
             String sql = "SELECT c.\"Status\", c.\"reported_to\", c.\"Steps\", " +
                          "p.problem_description, p.venue, p.created_at " +
                          "FROM public.\"Check\" c " +
@@ -29,18 +28,16 @@ public class Check_ProblemServlet extends HttpServlet {
             PreparedStatement ps = conn.prepareStatement(sql);
             ps.setInt(1, Integer.parseInt(idParam));
             ps.setString(2, reporterName);
-
             ResultSet rs = ps.executeQuery();
 
             if (rs.next()) {
-                // Send data to JSP
+               
                 request.setAttribute("status", rs.getString("Status"));
                 request.setAttribute("reported_to", rs.getString("reported_to"));
                 request.setAttribute("Steps", rs.getString("Steps"));
                 request.setAttribute("description", rs.getString("problem_description"));
                 request.setAttribute("venue", rs.getString("venue"));
                 request.setAttribute("created_at", rs.getTimestamp("created_at"));
-
                 request.getRequestDispatcher("Check_Problem.jsp").forward(request, response);
 
             } else {

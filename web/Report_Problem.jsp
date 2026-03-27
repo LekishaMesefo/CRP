@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Report a Computer Problem</title>
+    
     <link rel="stylesheet" href="tut.css">
     <style>
         body {
@@ -54,12 +55,10 @@
             resize: none;
             font-size: 14px;
         }
-
-        /* ✅ Blue Submit Button */
         button {
             margin-top: 20px;
             padding: 10px 20px;
-            background-color: #004B87; /* bright blue */
+            background-color: #004B87;
             color: white;
             border: none;
             border-radius: 6px;
@@ -68,12 +67,10 @@
             transition: background-color 0.3s ease;
         }
 
-        /* ✅ Darker Blue Hover */
         button:hover {
-            background-color: #00345f; /* darker blue */
+            background-color: #00345f;
         }
 
-        /* ✅ Matching Blue for the "Check Problem" link button */
         .btn {
             display: inline-block;
             margin-top: 15px;
@@ -86,15 +83,25 @@
         }
 
         .btn:hover {
-            background-color: #00345f; /* same darker blue on hover */
+            background-color: #00345f;
         }
 
-        .success-box {
+        .success-box, .error-box {
             margin-top: 20px;
             padding: 15px;
             border-radius: 5px;
-            background-color: #e7f5ff;
             border: 1px solid #004B87;
+            text-align: center;
+        }
+
+        .success-box {
+            background-color: #e7f5ff;
+        }
+
+        .error-box {
+            background-color: #ffe7e7;
+            border-color: red;
+            color: red;
         }
     </style>
 </head>
@@ -103,6 +110,15 @@
         <img src="1.jpeg" alt="logo">
 
         <h2>Report a Computer Problem</h2>
+
+        <% 
+            String error = (String) request.getAttribute("error");
+            if (error != null) { 
+        %>
+            <div class="error-box">
+                <strong>⚠ Error:</strong> <%= error %>
+            </div>
+        <% } %>
 
         <form action="ReportProblem" method="POST">
             <label for="problem_description">Problem Description:</label>
@@ -121,8 +137,10 @@
         </form>
 
         <a href="Check_Problem.jsp" class="btn">Check the problem you reported</a>
+        <a href="index.jsp" class="btn">Go back to home page</a>
 
         <% 
+            // Display success message if problem was submitted
             Integer generatedId = (Integer) request.getAttribute("generatedId");
             if (generatedId != null) {
         %>
